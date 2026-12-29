@@ -11,7 +11,7 @@ jobs:
         with: {channel: stable}
       - name: Unzip app
         run: |
-          for z in *[Jj]umaiya*app*.zip; do [ -f "$z" ] && unzip -o "$z"; done
+          for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done
           test -f debug.keystore && test -f lib/main.dart || { ls -la; echo "APP ZIP PAOA JAYNI"; exit 1; }
           rm -f .github/workflows/build.yml
       - run: flutter create --platforms=android --org com.jumaiya --project-name jumaiyas_property .
